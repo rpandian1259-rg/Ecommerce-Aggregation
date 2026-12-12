@@ -1,10 +1,10 @@
 const mongoose = require("mongoose");
 
-const orderSchema = new mongoose.model(
+const orderSchema = new mongoose.Schema(
   {
     customerId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "Customer",
       required: true,
     },
     product: [
