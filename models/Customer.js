@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+//customer data format for database
 const customerSchema = new mongoose.Schema(
   {
     name: {
@@ -19,6 +20,7 @@ const customerSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+//make Customer model from customer schema
 const Customer = mongoose.model("Customer",customerSchema);
 
 module.exports = Customer;

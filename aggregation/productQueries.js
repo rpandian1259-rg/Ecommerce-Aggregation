@@ -3,6 +3,9 @@ const connectDB = require("../config/db");
 const Product = require("../models/Product");
 const Order = require("../models/Order");
 
+//====================================================
+//count total products
+//====================================================
 const totalProducts = async () => {
     try {
         await connectDB();
@@ -22,10 +25,10 @@ const totalProducts = async () => {
         console.log(error);
     }
 };
-
 totalProducts();
-
-//categoryWiseCount
+//====================================================
+//count products category wise
+//====================================================
 const categoryWiseCount = async () => {
     try {
         await connectDB();
@@ -43,7 +46,9 @@ const categoryWiseCount = async () => {
 };
 categoryWiseCount();
 
-//avgerage queries
+//====================================================
+//find average price category wise
+//====================================================
 const averagePrice = async () => {
     try {
         await connectDB();
@@ -61,7 +66,9 @@ const averagePrice = async () => {
 };
 averagePrice();
 
-//sort and limit
+//====================================================
+//find highest price product
+//====================================================
 const higestPrice = async () => {
     try {
         await connectDB();
@@ -76,7 +83,9 @@ const higestPrice = async () => {
 };
 higestPrice();
 
-//lowest Price
+//====================================================
+//find lowest price product
+//====================================================
 const lowestPrice = async () => {
     try {
         await connectDB();
@@ -88,7 +97,9 @@ const lowestPrice = async () => {
 };
 lowestPrice();
 
-//total revenue
+//====================================================
+//calculate total revenue
+//====================================================
 const totalRevenue = async () => {
     try {
         await connectDB();
@@ -104,15 +115,17 @@ const totalRevenue = async () => {
 };
 totalRevenue();
 
-//customer wise total orders
+//====================================================
+//find customer wise total orders
+//====================================================
 const categoryWiseOrders = async () => {
     try {
         await connectDB();
         const result = await Order.aggregate([
             {
                 $lookup: {
-                    from: "customer",
-                    localField: "customer_id",
+                    from: "customers",
+                    localField: "customerId",
                     foreignField: "_id",
                     as: "customer"
                 }
@@ -120,9 +133,10 @@ const categoryWiseOrders = async () => {
             { $unwind: "$customer" },
             {
                 $group: {
-                    _id: "$customer_id"
-                },
-                totalOrders: { $sum: 1 }
+                    _id: "$customer._id",
+                    customerName: { $first: "$customer.name" },
+                    totalOrders: { $sum: 1 }
+                }
             },
             {
                 $project: {
@@ -140,3 +154,99 @@ const categoryWiseOrders = async () => {
     }
 };
 categoryWiseOrders();
+
+//====================================================
+//find best selling product using unwind group sum and sort
+//====================================================
+const bestSelling = async () => {
+    try {
+        await connectDB();
+        const result = await Order.aggregate([
+            { $unwind: "$product" },
+            {
+                $group: {
+                    _id: "$product.productId",
+                    totalQuantity: {
+                        $sum: "$product.quantity"
+                    }
+
+                }
+            },
+            {
+                $sort: {
+                    totalQuantity: -1
+                }
+            }
+        ])
+    } catch (error) {
+        console.log(error)
+    }
+};
+bestSelling();
+
+//====================================================
+//count delivered and cancelled orders
+//====================================================
+const orderStatusCount = async () => {
+    try {
+        await connectDB();
+        const result = await Order.aggregate([
+            {
+                $match: {
+                    status: {
+                        $in: ["Delivered", "Cancelled"]
+                    }
+                }
+            },
+            {
+                $group: {
+                    _id: "$status",
+                    totalOrder: { $sum: 1 }
+                }
+            }
+        ])
+    } catch (error) {
+        console.log(error)
+    }
+};
+orderStatusCount();
+
+//====================================================
+//find customer total orders and total spend
+//====================================================
+const CustomerPurchaseReport = async () => {
+    try {
+        await connectDB();
+        const result = await Order.aggregate([
+            {
+                $lookup: {
+                    from: "customers",
+                    localField: "customerId",
+                    foreignField: "_id",
+                    as: "customer"
+                }
+
+            },
+            { $unwind: "$customer" },
+            {
+                $group: {
+                    _id: "$customer._id",
+                    customerName: { $first: "$customer.name" },
+                    totalOrder: { $sum: 1 },
+                    totalSpend: { $sum: "$totalAmount" }
+                }
+            },
+            {
+                $project: {
+                    _id: 0,
+                    customerName: 1,
+                    totalOrder: 1,
+                    totalSpend: 1
+                }
+            }
+        ])
+    } catch (error) {
+        console.log(error)
+    }
+};
+CustomerPurchaseReport();

@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+//order data format for database
 const orderSchema = new mongoose.Schema(
   {
     customerId: {
@@ -40,6 +41,7 @@ const orderSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+//make Order model from order schema
 const Order = mongoose.model("Order", orderSchema);
 
 module.exports = Order;

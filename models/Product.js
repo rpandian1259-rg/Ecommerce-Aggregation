@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+//product data format for database
 const productSchema = new mongoose.Schema({
     name:{
         type:String,
@@ -20,6 +21,7 @@ const productSchema = new mongoose.Schema({
 },{timestamps:true}
 );
 
+//make Product model from product schema
 const Product = mongoose.model("Product",productSchema);
 
 module.exports = Product;
