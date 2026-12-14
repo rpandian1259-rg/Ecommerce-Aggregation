@@ -149,46 +149,44 @@ const totalRevenue = async (req, res, next) => {
 
 
 //====================================================
-//find customer wise total orders
+//find category wise total orders and total quantity
 //====================================================
 const categoryWiseOrders = async (req, res, next) => {
     try {
 
         const result = await Order.aggregate([
+            { $unwind: "$product" },
             {
                 $lookup: {
-                    from: "customers",
-                    localField: "customerId",
+                    from: "products",
+                    localField: "product.productId",
                     foreignField: "_id",
-                    as: "customer"
+                    as: "productDetails"
                 }
             },
-            { $unwind: "$customer" },
+            { $unwind: "$productDetails" },
             {
                 $group: {
-                    _id: "$customer._id",
-                    customerName: { $first: "$customer.name" },
-                    totalOrders: { $sum: 1 }
+                    _id: "$productDetails.category",
+                    orderIds: { $addToSet: "$_id" },
+                    totalQuantity: { $sum: "$product.quantity" }
                 }
             },
             {
                 $project: {
                     _id: 0,
-                    customerId: "$_id",
-                    customerName: 1,
-                    totalOrders: 1
-
+                    category: "$_id",
+                    totalOrders: { $size: "$orderIds" },
+                    totalQuantity: 1
                 }
             }
-
         ]);
         res.status(200).json({
-        success:true,
-        data:result
-       })
-       
+            success: true,
+            data: result
+        });
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 

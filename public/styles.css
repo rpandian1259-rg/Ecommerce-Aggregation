@@ -1,0 +1,218 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202b3c;
+  background: #f5f7fa;
+  font-synthesis: none;
+}
+
+/* Use the same box sizing for every page element. */
+* {
+  box-sizing: border-box;
+}
+
+/* Set page defaults and center the content. */
+body {
+  margin: 0;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 36px auto 50px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #42865d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  letter-spacing: -0.7px;
+}
+
+.intro,
+.helper {
+  color: #718096;
+  line-height: 1.5;
+}
+
+.intro {
+  margin: 0;
+  font-size: 15px;
+}
+
+.connection {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #e8f5ec;
+  color: #39744f;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.connection.offline {
+  background: #fae9e9;
+  color: #9e4545;
+}
+
+/* Show save messages and errors below the title. */
+.notice {
+  min-height: 20px;
+  margin: 0 0 12px;
+  color: #32744d;
+  font-size: 14px;
+}
+
+.notice.error {
+  color: #ad4242;
+}
+
+/* Place the three forms side by side on wide screens. */
+.forms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Give forms a clear card background and spacing. */
+.card {
+  padding: 20px;
+  border: 1px solid #e4e9ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px #1a2a3a08;
+}
+
+.card h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.helper {
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+
+/* Style field labels and input boxes. */
+.card label {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 13px;
+  color: #465468;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card input,
+.card select {
+  width: 100%;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #d9e0e8;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #253247;
+  font: inherit;
+  font-weight: 400;
+}
+
+.card input:focus,
+.card select:focus {
+  border-color: #58a778;
+  box-shadow: 0 0 0 3px #e7f5eb;
+}
+
+/* Put related fields, such as price and stock, on one row. */
+.two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Make save buttons easy to see and use. */
+button {
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #347a51;
+  color: #fff;
+  font: 600 14px Arial, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #286642;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.card > button {
+  width: 100%;
+  margin-top: 3px;
+}
+
+/* Display the order total and save confirmation. */
+.order-total {
+  margin: 0 0 14px;
+  color: #657287;
+  font-size: 14px;
+}
+
+.order-total strong {
+  color: #253247;
+}
+
+.footnote {
+  margin: 18px 0 0;
+  color: #8792a0;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Stack the forms on smaller screens. */
+@media (max-width: 800px) {
+  .forms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 540px) {
+  .page {
+    width: calc(100% - 22px);
+    margin: 22px auto 35px;
+  }
+
+  .forms {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+}

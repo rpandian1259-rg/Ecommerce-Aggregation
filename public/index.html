@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Simple store manager for products, customers, and orders."
+    />
+    <title>Simple Store Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <!-- All the store forms are inside this page wrapper. -->
+    <main class="page">
+      <!-- Page title and MongoDB connection status. -->
+      <header class="header">
+        <div>
+          <p class="eyebrow">STORE MANAGER</p>
+          <h1>Manage your store</h1>
+          <p class="intro">
+            Add products, customers, and orders. Saved entries go straight to
+            MongoDB.
+          </p>
+        </div>
+        <span class="connection" id="connection-label">Connecting…</span>
+      </header>
+
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+      <!-- Enter product, customer, and order details here. -->
+      <section class="forms" aria-label="Add store information">
+        <!-- New product details. -->
+        <form class="card" id="product-form">
+          <h2>Add a product</h2>
+          <p class="helper">Enter the product details and save.</p>
+
+          <label>
+            Product name
+            <input
+              name="name"
+              required
+              maxlength="120"
+              placeholder="e.g. Wireless Mouse"
+            />
+          </label>
+          <label>
+            Category
+            <input name="category" required placeholder="e.g. Electronics" />
+          </label>
+          <div class="two-fields">
+            <label>
+              Price
+              <input
+                name="price"
+                required
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </label>
+            <label>
+              Stock
+              <input
+                name="stock"
+                required
+                type="number"
+                min="0"
+                step="1"
+                placeholder="0"
+              />
+            </label>
+          </div>
+          <button type="submit">Save product</button>
+        </form>
+
+        <!-- New customer details. -->
+        <form class="card" id="customer-form">
+          <h2>Add a customer</h2>
+          <p class="helper">Customer email must be unique.</p>
+
+          <label>
+            Full name
+            <input
+              name="name"
+              required
+              maxlength="120"
+              placeholder="e.g. Asha Kumar"
+            />
+          </label>
+          <label>
+            Email
+            <input
+              name="email"
+              required
+              type="email"
+              placeholder="name@example.com"
+            />
+          </label>
+          <label>
+            City
+            <input name="city" required placeholder="e.g. Chennai" />
+          </label>
+          <button type="submit">Save customer</button>
+        </form>
+
+        <!-- Choose saved items and create an order. -->
+        <form class="card" id="order-form">
+          <h2>Create an order</h2>
+          <p class="helper">Choose a customer and a product.</p>
+
+          <label>
+            Customer
+            <select name="customerId" id="order-customer" required>
+              <option value="">Load customers first</option>
+            </select>
+          </label>
+          <label>
+            Product
+            <select id="order-product" required>
+              <option value="">Load products first</option>
+            </select>
+          </label>
+          <div class="two-fields">
+            <label>
+              Quantity
+              <input
+                name="quantity"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                required
+              />
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option>Pending</option>
+                <option>Delivered</option>
+                <option>Cancelled</option>
+              </select>
+            </label>
+          </div>
+          <p class="order-total">Total: <strong id="order-total">₹0.00</strong></p>
+          <button type="submit">Save order</button>
+        </form>
+      </section>
+
+      <!-- Confirmation appears after the server saves the data. -->
+      <p class="footnote">Saved data is stored in MongoDB.</p>
+    </main>
+  </body>
+</html>
