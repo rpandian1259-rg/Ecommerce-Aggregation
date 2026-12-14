@@ -1,4 +1,5 @@
 require("dotenv").config();
+//import mongo db 
 const connectDB = require("./src/config/db");
 const app = require("./src/app");
 
