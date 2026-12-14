@@ -1,14 +1,15 @@
-require("dotenv").config();
-const connectDB = require("../config/db");
 const Product = require("../models/Product");
 const Order = require("../models/Order");
+
+
+
 
 //====================================================
 //count total products
 //====================================================
-const totalProducts = async () => {
+const totalProducts = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Product.aggregate([
             {
                 $group: {
@@ -20,18 +21,24 @@ const totalProducts = async () => {
             }
 
         ])
-        console.log("total Product :", result)
+
+       res.status(200).json({
+        success:true,
+        data:result
+       })
+
     } catch (error) {
-        console.log(error);
+        next(error);
     }
 };
-totalProducts();
+
+
 //====================================================
 //count products category wise
 //====================================================
-const categoryWiseCount = async () => {
+const categoryWiseCount = async (req, res, next) => {
     try {
-        await connectDB();
+
 
         const result = await Product.aggregate([{
             $group: {
@@ -39,19 +46,24 @@ const categoryWiseCount = async () => {
                 totalProducts: { $sum: 1 }
             }
         }])
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
 
     } catch (error) {
-        console.log(error)
+        next(error)
     }
 };
-categoryWiseCount();
+
 
 //====================================================
 //find average price category wise
 //====================================================
-const averagePrice = async () => {
+const averagePrice = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Product.aggregate([
             {
                 $group: {
@@ -60,49 +72,64 @@ const averagePrice = async () => {
                 }
             }
         ])
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
     } catch (error) {
-        console.log(error)
+        next(error)
     }
 };
-averagePrice();
+
 
 //====================================================
 //find highest price product
 //====================================================
-const higestPrice = async () => {
+const highestPrice = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Product.aggregate([
             { $sort: { price: -1 } },
             { $limit: 1 }
 
         ]);
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
     } catch (error) {
-        console.log(error)
+        next(error)
     }
 };
-higestPrice();
+
 
 //====================================================
 //find lowest price product
 //====================================================
-const lowestPrice = async () => {
+const lowestPrice = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Product.aggregate([
             { $sort: { price: 1 } },
             { $limit: 1 }
         ]);
-    } catch (error) { console.log(error) }
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
+    } catch (error) { next(error) }
 };
-lowestPrice();
+
 
 //====================================================
 //calculate total revenue
 //====================================================
-const totalRevenue = async () => {
+const totalRevenue = async (req, res, next) => {
     try {
-        await connectDB();
+
         const total = await Order.aggregate([
             {
                 $group: {
@@ -111,16 +138,22 @@ const totalRevenue = async () => {
                 }
             }
         ]);
-    } catch (error) { console.log(error) }
+        res.status(200).json({
+        success:true,
+        data:total
+       })
+       
+    } catch (error) { next(error) }
 };
-totalRevenue();
+
+
 
 //====================================================
 //find customer wise total orders
 //====================================================
-const categoryWiseOrders = async () => {
+const categoryWiseOrders = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Order.aggregate([
             {
                 $lookup: {
@@ -149,18 +182,23 @@ const categoryWiseOrders = async () => {
             }
 
         ]);
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
     } catch (error) {
-        console.log(error)
+        next(error)
     }
 };
-categoryWiseOrders();
+
 
 //====================================================
 //find best selling product using unwind group sum and sort
 //====================================================
-const bestSelling = async () => {
+const bestSelling = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Order.aggregate([
             { $unwind: "$product" },
             {
@@ -178,18 +216,23 @@ const bestSelling = async () => {
                 }
             }
         ])
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
     } catch (error) {
-        console.log(error)
+        next(error)
     }
 };
-bestSelling();
+
 
 //====================================================
 //count delivered and cancelled orders
 //====================================================
-const orderStatusCount = async () => {
+const orderStatusCount = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Order.aggregate([
             {
                 $match: {
@@ -205,18 +248,23 @@ const orderStatusCount = async () => {
                 }
             }
         ])
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
     } catch (error) {
-        console.log(error)
+        next(error)
     }
 };
-orderStatusCount();
+
 
 //====================================================
 //find customer total orders and total spend
 //====================================================
-const CustomerPurchaseReport = async () => {
+const customerPurchaseReport = async (req, res, next) => {
     try {
-        await connectDB();
+
         const result = await Order.aggregate([
             {
                 $lookup: {
@@ -245,8 +293,17 @@ const CustomerPurchaseReport = async () => {
                 }
             }
         ])
+        res.status(200).json({
+        success:true,
+        data:result
+       })
+       
     } catch (error) {
-        console.log(error)
+        next(error)
     }
 };
-CustomerPurchaseReport();
+
+module.exports = {
+    totalProducts, customerPurchaseReport, orderStatusCount
+    , bestSelling, categoryWiseOrders, totalRevenue, lowestPrice, highestPrice, averagePrice, categoryWiseCount
+};
